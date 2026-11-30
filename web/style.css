@@ -30,6 +30,27 @@ button:disabled { opacity: .6; cursor: wait; }
 .note-readout .eyebrow { color: var(--muted); font-size: 9px; }
 .detected-note { font-size: 90px; font-weight: 550; letter-spacing: -5px; line-height: 1.2; color: var(--green); }
 #frequency { color: var(--muted); font-size: 12px; min-height: 18px; font-variant-numeric: tabular-nums; }
+.frequency-plot { margin: 12px 0 0; padding: 16px 16px 10px; border: 1px solid #ffffff12; border-radius: 12px; background: #10181166; }
+.frequency-plot figcaption, .plot-legend { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.frequency-plot figcaption { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.frequency-plot figcaption strong { color: var(--green); font-size: 12px; font-weight: 550; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.frequency-plot svg { display: block; width: 100%; margin-top: 12px; overflow: visible; }
+.plot-grid { fill: none; stroke: #ffffff0c; }
+.bell-curve { fill: none; stroke: var(--green); stroke-width: 2; }
+.bell-curve, #bell-area { opacity: .18; }
+.has-pitch .bell-curve, .has-pitch #bell-area { opacity: 1; }
+.plot-markers { visibility: hidden; }
+.has-pitch .plot-markers { visibility: visible; }
+.heard-line { stroke: var(--green); stroke-width: 2; }
+.target-line { stroke: #8fc9ff; stroke-width: 2; stroke-dasharray: 4 5; }
+.ideal-curve { fill: #8fc9ff0a; stroke: #8fc9ff; stroke-opacity: .6; stroke-width: 2; stroke-dasharray: 5 5; }
+.heard-point { fill: var(--green); stroke: #1a211b; stroke-width: 2; }
+.frequency-plot text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.plot-legend { flex-wrap: wrap; margin-top: 12px; font-size: 10px; color: var(--muted); }
+.plot-legend span::before { content: ""; display: inline-block; width: 16px; margin-right: 7px; vertical-align: middle; border-top: 2px solid var(--green); }
+.plot-legend .target-key { color: #8fc9ff; }
+.plot-legend .target-key::before { border-top: 2px dashed #8fc9ff; }
+.plot-help { color: var(--muted); font-size: 10px; line-height: 1.6; margin: 10px 0 0; }
 .meter { margin: 24px 12px 0; height: 46px; position: relative; }
 .meter-zone { position: absolute; left: 46%; width: 8%; height: 100%; background: #b7ee8515; border-radius: 5px; }
 .meter-ticks { position: absolute; top: 16px; width: 100%; height: 18px; background: repeating-linear-gradient(to right, #72806f 0 1px, transparent 1px 5%); }

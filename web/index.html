@@ -31,6 +31,31 @@
           <div class="detected-note" id="note">--</div>
           <p id="frequency">Microphone audio stays in your browser</p>
         </div>
+        <figure class="frequency-plot" id="frequency-plot">
+          <figcaption><span>LIVE FREQUENCY</span><strong id="plot-reading">Waiting for a note</strong></figcaption>
+          <svg viewBox="0 0 600 154" role="img" aria-label="Frequency view: no stable pitch detected" id="frequency-chart">
+            <defs>
+              <linearGradient id="bell-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b7ee85" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#b7ee85" stop-opacity=".02"/>
+              </linearGradient>
+            </defs>
+            <path class="plot-grid" d="M40 54H560 M40 92H560 M40 130H560"/>
+            <path id="bell-area" fill="url(#bell-fill)"/>
+            <path id="bell-curve" class="bell-curve"/>
+            <g class="plot-markers">
+              <path id="ideal-curve" class="ideal-curve"/>
+              <line id="target-line" class="target-line" x1="300" y1="14" x2="300" y2="130"/>
+              <line class="heard-line" x1="300" y1="14" x2="300" y2="130"/>
+              <circle class="heard-point" cx="300" cy="24" r="5"/>
+            </g>
+            <text id="plot-low" x="40" y="150" text-anchor="start">-- Hz</text>
+            <text id="plot-center" x="300" y="150" text-anchor="middle">-- Hz</text>
+            <text id="plot-high" x="560" y="150" text-anchor="end">-- Hz</text>
+          </svg>
+          <div class="plot-legend"><span class="heard-key">Heard frequency</span><span class="target-key" id="plot-target">Ideal note / target</span></div>
+          <p class="plot-help">Illustrative bell curve centered on the heard pitch, not a measured spectrum or probability distribution.</p>
+        </figure>
         <div class="meter" aria-label="Pitch deviation" role="meter" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0" aria-valuetext="No pitch detected">
           <div class="meter-zone"></div><div class="meter-ticks"></div><div class="center-mark"></div>
           <div id="needle" class="needle"></div>

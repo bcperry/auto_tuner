@@ -22,6 +22,11 @@ build step, remote fonts, analytics, or external services.
   or DADGAD**.
 - Pluck one open string. The large note shows what is heard; the highlighted
   string shows the closest target in the selected tuning.
+- The live frequency view centers a bell-shaped curve and solid line on the
+  heard note's frequency in Hz (green). A translucent blue curve and dashed line
+  show the ideal target note and its frequency. The frequency axis automatically
+  widens for distant locked targets. Both curves are illustrative, not measured
+  spectra or statistical confidence estimates.
 - **↑ Tighten** raises pitch; **↓ Loosen** lowers it. The needle centers and
   the status changes to **in tune** within +/-4 cents of the target.
   Arrows describe pitch direction, **not clockwise/counterclockwise peg rotation**.
