@@ -7,6 +7,17 @@ let running = false, lastAnalysis = 0;
 const stable = new StablePitch();
 const meter = document.querySelector(".meter");
 
+function bellPath(center) {
+  const points = Array.from({ length: 105 }, (_, i) => {
+    const x = 40 + i * 5;
+    const y = 130 - 106 * Math.exp(-0.5 * ((x - center) / 65) ** 2);
+    return `${x},${y.toFixed(2)}`;
+  });
+  return `M${points.join(" L")}`;
+}
+$("bell-curve").setAttribute("d", bellPath(300));
+$("bell-area").setAttribute("d", `${bellPath(300)} L560,130 L40,130 Z`);
+
 for (const [key, tuning] of Object.entries(PRESETS)) {
   $("preset").add(new Option(tuning.name, key));
 }
@@ -27,6 +38,11 @@ function clearReading(title, detail) {
   $("detail").textContent = detail;
   $("cents").innerHTML = '-- <small>cents</small>';
   $("needle").style.opacity = "0";
+  $("frequency-plot").classList.remove("has-pitch");
+  $("plot-reading").textContent = "Waiting for a note";
+  $("plot-target").textContent = "Ideal note / target";
+  for (const id of ["plot-low", "plot-center", "plot-high"]) $(id).textContent = "-- Hz";
+  $("frequency-chart").setAttribute("aria-label", "Frequency view: no stable pitch detected");
   meter.setAttribute("aria-valuenow", "0");
   meter.setAttribute("aria-valuetext", "No stable pitch detected");
   highlight(manualString);
@@ -71,6 +87,21 @@ function showPitch(frequency) {
   const nearest = matchString(frequency, notes);
   const index = manualString ?? nearest;
   const { cents, direction } = guidance(frequency, noteFrequency(notes[index]));
+  const targetFrequency = noteFrequency(notes[index]);
+  // Keep the heard pitch centered on a log-frequency axis, including distant locked targets.
+  const halfSpan = Math.max(50, Math.abs(cents) * 1.25);
+  const targetX = 300 - cents / halfSpan * 260;
+  $("ideal-curve").setAttribute("d", bellPath(targetX));
+  $("target-line").setAttribute("x1", String(targetX));
+  $("target-line").setAttribute("x2", String(targetX));
+  $("plot-low").textContent = `${(frequency * 2 ** (-halfSpan / 1200)).toFixed(2)} Hz`;
+  $("plot-center").textContent = `${frequency.toFixed(2)} Hz`;
+  $("plot-high").textContent = `${(frequency * 2 ** (halfSpan / 1200)).toFixed(2)} Hz`;
+  $("plot-reading").textContent = `${nearestNote(frequency)} / ${frequency.toFixed(2)} Hz`;
+  $("plot-target").textContent = `Ideal ${notes[index]} / ${targetFrequency.toFixed(2)} Hz`;
+  $("frequency-chart").setAttribute("aria-label",
+    `Illustrative bell curve centered on heard ${nearestNote(frequency)} at ${frequency.toFixed(2)} Hz. Target ${notes[index]} at ${targetFrequency.toFixed(2)} Hz. Frequencies increase left to right.`);
+  $("frequency-plot").classList.add("has-pitch");
   const target = `string ${6 - index} · ${notes[index]}`;
   $("heard-label").textContent = `HEARD ${nearestNote(frequency)} · ${manualString === null ? "CLOSEST" : "LOCKED"} STRING ${6 - index}`;
   $("note").textContent = nearestNote(frequency);
