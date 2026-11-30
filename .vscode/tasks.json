@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start local guitar tuner",
+      "type": "shell",
+      "command": "uv run python -m http.server 8000 --bind 127.0.0.1 --directory web",
+      "inAgents": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test local tuner",
+      "type": "shell",
+      "command": "node --test web/test/*.test.mjs",
+      "inAgents": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.pio/
+.venv/
+.vscode/*
+!.vscode/tasks.json
+__pycache__/

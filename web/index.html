@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Headstock | Guitar tuner</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">≋</span> headstock<span class="brand-dot">.</span></a>
+      <span class="local-badge"><span></span> LOCAL AUDIO · PRIVATE BY DESIGN</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">A LITTLE LESS GUESSWORK. A LITTLE MORE MUSIC.</p>
+      <h1>Find your frequency.</h1>
+      <p>Your guitar, in tune. Pick a tuning, play one open string, and follow the needle.</p>
+    </section>
+    <section class="workspace" aria-label="Guitar tuner">
+      <div class="toolbar">
+        <div><label for="preset">YOUR TUNING</label><select id="preset"></select></div>
+        <button id="listen" class="primary" type="button">Start microphone <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="tuner-panel">
+        <div class="panel-top"><span id="input-state"><span class="status-dot"></span> MICROPHONE OFF</span><span>A4 = 440 Hz</span></div>
+        <div class="note-readout">
+          <p class="eyebrow" id="heard-label">WAITING FOR YOUR FIRST NOTE</p>
+          <div class="detected-note" id="note">--</div>
+          <p id="frequency">Microphone audio stays in your browser</p>
+        </div>
+        <div class="meter" aria-label="Pitch deviation" role="meter" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0" aria-valuetext="No pitch detected">
+          <div class="meter-zone"></div><div class="meter-ticks"></div><div class="center-mark"></div>
+          <div id="needle" class="needle"></div>
+        </div>
+        <div class="meter-labels"><span>FLAT <small>−50</small></span><span>IN TUNE</span><span><small>+50</small> SHARP</span></div>
+        <div class="instruction" role="status" aria-live="polite">
+          <span id="direction-icon" aria-hidden="true">♪</span>
+          <div><h2 id="direction">Let's hear your guitar</h2><p id="detail">Start the microphone, then pluck one string.</p></div>
+          <span id="cents">-- <small>cents</small></span>
+        </div>
+      </div>
+      <div class="string-heading"><h2>Six strings. Your tuning.</h2><button id="auto" type="button" aria-pressed="true">Auto-detect string <span>ON</span></button></div>
+      <div id="strings" class="strings" role="group" aria-label="Select a target string"></div>
+      <p class="string-help" id="selection-help">Auto mode matches the closest target. Click a string to lock it when tuning far from its target.</p>
+    </section>
+    <section class="tips" aria-label="Tuning tips">
+      <article><span>01</span><div><h3>One string at a time</h3><p>Pluck an open string gently. Mute the others for a cleaner reading.</p></div></article>
+      <article><span>02</span><div><h3>Small turns, big difference</h3><p>↑ Tighten to raise pitch. ↓ Loosen to lower it. Peg rotation varies by guitar.</p></div></article>
+      <article><span>03</span><div><h3>Let the note settle</h3><p>Wait past the attack, make a small adjustment, then pluck again.</p></div></article>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer><span>Made for the moment before the music.</span><span>MICROPHONE ONLY · NO MOTOR CONTROL</span></footer>
+  </main>
+</body>
+</html>
